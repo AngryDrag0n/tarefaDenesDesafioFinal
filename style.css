@@ -1,0 +1,1031 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+/* ==================================================
+   PALETA DE CORES E FONTES
+================================================== */
+
+:root {
+    /* Cores */
+    --nav-bg: rgb(20, 19, 0);
+    --fundo: rgb(12, 11, 0);
+    --superficie: rgba(255, 217, 0, 0.07);
+    --destaque: rgb(255, 217, 0);
+    --destaque-2: rgb(245, 158, 11);
+
+    --texto: aliceblue;
+    --texto-suave: rgb(207, 200, 160);
+
+    --borda: rgba(255, 217, 0, 0.35);
+    --border-card: var(--destaque);
+    --card-bg: rgba(255, 217, 0, 0.6);
+
+    --cor-erro: rgb(255, 107, 94);
+    --cor-sucesso: rgb(95, 208, 104);
+
+    /* Tipografia */
+    --fonte-principal: "Archivo Black", sans-serif;
+    --fonte-mono: "Roboto Mono", monospace;
+    --fonte-texto: "Ubuntu", sans-serif;
+
+    /* Dimensões */
+    --raio: 16px;
+}
+
+/* ==================================================
+   BASE
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--fonte-principal);
+    line-height: 1.3;
+}
+
+p {
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+}
+
+/* ==================================================
+   HEADER E NAVEGAÇÃO
+================================================== */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px;
+    background-color: var(--nav-bg);
+}
+
+header a {
+    color: var(--texto);
+    text-decoration: none;
+    font-family: var(--fonte-texto);
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+header a:hover {
+    color: var(--destaque);
+}
+
+header img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+
+#pfp {
+    display: flex;
+    align-items: center;
+}
+
+#pfp img {
+    border-radius: 50%;
+}
+
+nav {
+    display: flex;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+}
+
+/* ==================================================
+   MODAL DE LOGIN
+================================================== */
+
+#login {
+    display: none;
+}
+
+#login:target {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+
+    z-index: 10;
+}
+
+.loginBox {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+
+    width: 30vw;
+    min-width: 320px;
+    max-width: 420px;
+    min-height: 350px;
+    height: auto;
+
+    margin: auto;
+    padding: 30px;
+
+    color: var(--texto);
+    background-color: var(--nav-bg);
+
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.loginBox h2 {
+    color: var(--destaque);
+    font-family: var(--fonte-principal);
+    font-size: 24px;
+    text-align: center;
+}
+
+.loginBox p {
+    color: var(--texto-suave);
+    font-size: 14px;
+    text-align: center;
+}
+
+.loginBox input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 12px;
+
+    color: var(--texto);
+    background-color: var(--fundo);
+
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    outline: none;
+
+    font-family: var(--fonte-mono);
+    font-size: 14px;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.loginBox input:focus {
+    border-color: var(--destaque);
+    box-shadow: 0 0 8px rgba(255, 217, 0, 0.2);
+}
+
+.loginBox label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--texto-suave);
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.loginBox input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+    accent-color: var(--destaque);
+    cursor: pointer;
+}
+
+.loginBox button {
+    width: 100%;
+    padding: 12px;
+
+    color: var(--nav-bg);
+    background-color: var(--destaque);
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: var(--fonte-principal);
+    font-size: 14px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.loginBox button:hover {
+    background-color: var(--destaque-2);
+    transform: translateY(-2px);
+}
+
+.loginBox a {
+    color: var(--destaque);
+    text-decoration: none;
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+    text-align: center;
+}
+
+.loginBox a:hover {
+    color: var(--destaque-2);
+    text-decoration: underline;
+}
+
+.loginBox .fechar {
+    display: block;
+    margin-top: 5px;
+}
+
+/* ==================================================
+   HERO
+================================================== */
+
+.hero {
+    position: relative;
+    height: 50vh;
+    min-height: 350px;
+
+    background-image: url(assets/backgroundHero.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero > p {
+    position: absolute;
+    font-size: 80px;
+    font-weight: 700;
+    line-height: 0.9;
+
+    background-image: linear-gradient(
+        90deg,
+        var(--destaque),
+        #ffffff,
+        var(--destaque)
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    font-family: var(--fonte-principal);
+}
+
+.hero > p:nth-child(1) {
+    left: 12%;
+    top: 20%;
+    font-size: 40px;
+    background-image: none;
+    color: #fff;
+}
+
+.hero > p:nth-child(2) {
+    left: 5%;
+    top: 30%;
+    z-index: 0;
+}
+
+.hero > p:nth-child(3) {
+    right: 20%;
+    top: 60%;
+    z-index: 2;
+}
+
+.heroSidebar {
+    position: absolute;
+    top: 30px;
+    right: 15px;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 25vw;
+}
+
+.cardSidebar {
+    padding: 15px;
+    color: var(--texto);
+
+    border: 2px solid var(--border-card);
+    border-radius: 20px;
+
+    background-color: var(--card-bg);
+
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.cardSidebar h1 {
+    font-size: 20px;
+}
+
+.cardSidebar p {
+    font-size: 16px;
+    font-family: var(--fonte-texto);
+}
+
+#laptop {
+    position: absolute;
+    top: -15%;
+    left: 30%;
+
+    width: 30%;
+
+    transform: scaleX(-1);
+    filter: opacity(95%);
+    z-index: 2;
+}
+
+/* ==================================================
+   LAYOUT: SIDEBAR E CONTEÚDO
+================================================== */
+
+.layout {
+    display: flex;
+    gap: 24px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    width: 30%;
+    height: auto;
+}
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ==================================================
+   MENU LATERAL
+================================================== */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 25px;
+    padding: 20px;
+
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+}
+
+.menu h2 {
+    font-size: 22px;
+}
+
+.menu ul {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    width: 100%;
+    margin: 15px auto;
+    padding: 10px 0;
+}
+
+.menu li {
+    text-align: left;
+}
+
+.menu a {
+    color: var(--texto);
+    text-decoration: none;
+    font-family: var(--fonte-texto);
+    font-size: 15px;
+
+    transition: color 0.2s;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    color: var(--destaque);
+}
+
+#btnStart {
+    display: block;
+
+    margin: 15px auto;
+    padding: 12px 24px;
+
+    color: #000;
+    text-align: center;
+    text-decoration: none;
+
+    border-radius: 20px;
+    background-image: linear-gradient(
+        90deg,
+        var(--destaque),
+        var(--destaque)
+    );
+
+    font-family: var(--fonte-principal);
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+#btnStart:hover {
+    color: var(--nav-bg);
+    background-color: var(--destaque-2);
+    transform: translateY(-2px);
+}
+
+/* ==================================================
+   DICA
+================================================== */
+
+.dica {
+    padding: 15px;
+
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+}
+
+.dica .tux {
+    font-size: 30px;
+}
+
+.dica h3 {
+    margin: 8px 0;
+    font-size: 18px;
+}
+
+.dica p {
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+/* ==================================================
+   SEÇÕES DE CONTEÚDO
+================================================== */
+
+.secao {
+    margin-bottom: 24px;
+    padding: 24px;
+
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    scroll-margin-top: 16px;
+}
+
+.secao h2 {
+    margin-bottom: 12px;
+    font-size: 24px;
+}
+
+.secao h3 {
+    font-size: 18px;
+}
+
+.secao > p {
+    max-width: 70ch;
+    margin-bottom: 12px;
+
+    color: var(--texto-suave);
+    font-size: 16px;
+}
+
+.grade p {
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+}
+
+/* ==================================================
+   CARDS
+================================================== */
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.card {
+    padding: 18px;
+
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    color: var(--destaque);
+    font-size: 18px;
+}
+
+.card p {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+/* ==================================================
+   TAGS (XP)
+================================================== */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.tag {
+    padding: 5px 14px;
+
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+}
+
+/* ==================================================
+   CÓDIGO (BDD)
+================================================== */
+
+.codigo {
+    overflow-x: auto;
+
+    margin-top: 16px;
+    padding: 16px;
+
+    background: #000;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    font-family: var(--fonte-mono);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.codigo code {
+    font-family: var(--fonte-mono);
+    font-size: 14px;
+}
+
+.kw {
+    color: var(--destaque);
+    font-weight: 700;
+}
+
+/* ==================================================
+   TDD
+================================================== */
+
+.tdd-red {
+    border-color: var(--cor-erro);
+}
+
+.tdd-red h3 {
+    color: var(--cor-erro);
+}
+
+.tdd-green {
+    border-color: var(--cor-sucesso);
+}
+
+.tdd-green h3 {
+    color: var(--cor-sucesso);
+}
+
+.tdd-refactor {
+    border-color: var(--destaque);
+}
+
+.tdd-refactor h3 {
+    color: var(--destaque);
+}
+
+/* ==================================================
+   TABELA
+================================================== */
+
+.tabela-wrap {
+    overflow-x: auto;
+    margin-top: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+}
+
+caption {
+    caption-side: bottom;
+    padding-top: 8px;
+
+    color: var(--texto-suave);
+    text-align: left;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+
+th {
+    background: var(--card-bg);
+    color: var(--texto);
+    font-weight: 700;
+}
+
+.melhoria {
+    color: var(--cor-sucesso);
+    font-weight: 700;
+}
+
+/* ==================================================
+   FAQ
+================================================== */
+
+details {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+summary {
+    cursor: pointer;
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+details p {
+    max-width: 70ch;
+    margin-top: 8px;
+
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+/* ==================================================
+   FORMULÁRIOS
+================================================== */
+
+.form {
+    display: grid;
+    gap: 14px;
+
+    max-width: 520px;
+    margin-top: 16px;
+}
+
+.form label {
+    display: grid;
+    gap: 6px;
+
+    font-family: var(--fonte-texto);
+    font-size: 15px;
+}
+
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="password"],
+.form select,
+.form textarea {
+    width: 100%;
+    padding: 10px;
+
+    color: var(--texto);
+    background: #000;
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    outline: none;
+
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+
+    transition: border-color 0.2s;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    border-color: var(--destaque);
+}
+
+.form textarea {
+    resize: vertical;
+}
+
+.form fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+
+    padding: 10px 12px;
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.form legend {
+    padding: 0 5px;
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+}
+
+.form .radio {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 14px;
+}
+
+.form .radio input {
+    width: auto;
+    accent-color: var(--destaque);
+    cursor: pointer;
+}
+
+/* ==================================================
+   BOTÕES
+================================================== */
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+
+    color: var(--nav-bg);
+    background-color: var(--destaque);
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: var(--fonte-principal);
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--destaque-2);
+    transform: translateY(-2px);
+}
+
+/* ==================================================
+   CHAMADA FINAL (CTA)
+================================================== */
+
+.cta {
+    text-align: center;
+    border-left-width: 1px;
+}
+
+.cta h2 {
+    color: var(--texto);
+}
+
+.cta > p {
+    margin: 0 auto 16px;
+    color: var(--texto);
+}
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+.footer {
+    display: grid;
+    grid-template-columns: 2fr repeat(4, 1fr);
+    gap: 24px;
+
+    padding: 32px 24px;
+
+    background: var(--nav-bg);
+    border-top: 1px solid var(--borda);
+}
+
+.footer a {
+    color: var(--texto-suave);
+    text-decoration: none;
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+}
+
+.footer a:hover {
+    color: var(--destaque);
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-brand p {
+    max-width: 36ch;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.logo {
+    font-family: var(--fonte-principal);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    margin-right: 6px;
+    color: var(--destaque);
+}
+
+.socials {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer h5 {
+    color: var(--destaque);
+    font-size: 16px;
+}
+
+.footer-bottom {
+    grid-column: 1 / -1;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid var(--borda);
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+/* ==================================================
+   RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 800px) {
+
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 16px;
+    }
+
+    .heroSidebar {
+        display: none;
+    }
+
+    .hero > p {
+        font-size: 45px;
+    }
+
+    .hero > p:nth-child(1) {
+        font-size: 28px;
+    }
+
+    #laptop {
+        width: 40%;
+        left: 50%;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .menu ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .grade {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+
+    header {
+        justify-content: center;
+    }
+
+    .hero {
+        height: 350px;
+    }
+
+    .hero > p:nth-child(1) {
+        font-size: 24px;
+    }
+
+    .hero > p:nth-child(2),
+    .hero > p:nth-child(3) {
+        font-size: 32px;
+    }
+
+    .secao {
+        padding: 16px;
+    }
+
+    .secao h2 {
+        font-size: 20px;
+    }
+
+    .menu ul {
+        flex-direction: column;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .loginBox {
+        width: 100%;
+        min-width: 0;
+        padding: 24px;
+    }
+}
